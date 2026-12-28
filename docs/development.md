@@ -35,3 +35,4 @@ The web UI is plain ES modules (Preact and htm, vendored in `src/jot/static/vend
 - **Tests:** pytest with coverage on Linux, macOS, and Windows × Python 3.13 and 3.14.
 - **Browser UI tests:** Playwright Chromium e2e suite.
 - **Build:** `uv build`, `twine check --strict`, and a wheel smoke test (CLI works; skill, schema, and UI packaged).
+- **ci-pass:** fails unless every job above succeeded. It is the one check `main` requires.
