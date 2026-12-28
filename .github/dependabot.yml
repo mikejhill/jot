@@ -2,19 +2,31 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    cooldown:
-      default-days: 7
     schedule:
       interval: weekly
+    commit-message:
+      prefix: ci
+    # Major updates get their own PRs, so that one does not hold up the others.
     groups:
       actions:
         patterns: ["*"]
-  - package-ecosystem: uv
-    directory: /
+        update-types: [minor, patch]
     cooldown:
       default-days: 7
+
+  - package-ecosystem: uv
+    directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: chore
     groups:
-      python:
-        patterns: ["*"]
+      runtime:
+        dependency-type: production
+        update-types: [minor, patch]
+      dev-tools:
+        dependency-type: development
+        update-types: [minor, patch]
+    cooldown:
+      default-days: 7
